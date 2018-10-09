@@ -132,7 +132,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "description": "create push subscription",
     "type": "object",
-    "required": ["endpoint", "auth"],
+    "required": ["endpoint", "auth", "p256dh"],
     "properties": {
       "endpoint": {
         "type": "string"
