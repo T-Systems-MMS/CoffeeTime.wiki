@@ -92,8 +92,8 @@
       "name": {
         "type": "string"
       },
-      "icon": {
-        "type": "string"
+      "type": {
+        "enum": ["kitchen", "area"],
       },
       "history": {
         "type": "array",
