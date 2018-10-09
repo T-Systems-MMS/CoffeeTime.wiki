@@ -65,7 +65,7 @@
 * Payload: 
   ```
   {
-    "$id": "https://mms-coffeetime.herokuapp.com/room.schema.json",
+    "$id": "https://mms-coffeetime.herokuapp.com/room-push.schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "description": "room detail",
     "type": "object",
@@ -88,7 +88,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "description": "room detail",
     "type": "object",
-    "required": [""],
+    "required": ["name", "history"],
     "properties": {
       "name": {
         "type": "string"
@@ -100,6 +100,7 @@
         "type": "array",
         "items: {
           "type": "object",
+          "required": ["timestamp", "occupancy"]
           "properties": {
             "timestamp": {
               "type": "integer"
@@ -120,6 +121,44 @@
         "type": "number",
         "maximum": 1.0,
         "minimum": 0.0
+      }
+    }
+  }
+# Push subscription anlegen
+* Pfad: `POST /push`
+* Payload:
+  ```
+  {
+    "$id": "https://mms-coffeetime.herokuapp.com/push-subscription.schema.json",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "create push subscription",
+    "type": "object",
+    "required": ["endpoint", "auth"],
+    "properties": {
+      "endpoint": {
+        "type": "string"
+      },
+      "auth": {
+        "type": "string"
+      },
+      "p256dh": {
+        "type": "string"
+      }
+    }
+  }
+# Push subscription löschen
+* Pfad: `DELETE /push`
+* Payload:
+  ```
+  {
+    "$id": "https://mms-coffeetime.herokuapp.com/push-subscription-delete.schema.json",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "delete push subscription",
+    "type": "object",
+    "required": ["auth"],
+    "properties": {
+      "auth": {
+        "type": "string"
       }
     }
   }
