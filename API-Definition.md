@@ -22,7 +22,7 @@
         "name": {
           "type": "string"
         },
-        "icon": {
+        "type": {
           "type": "string"
         },
         "push: {
