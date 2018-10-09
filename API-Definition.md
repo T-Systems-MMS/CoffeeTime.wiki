@@ -60,6 +60,7 @@
   }
 # Push-Notifications setzen
 * Pfad: `PUT /room/{id}/push`
+* Header PUSH_SUBSCRIPTION_AUTH mit Subscription Auth required
 * Payload: 
   ```
   {
@@ -67,7 +68,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "description": "room detail",
     "type": "object",
-    "required": [""],
+    "required": ["type"],
     "properties": {
       "type": {
         "enum": ["ifFree", "recommendations"]
