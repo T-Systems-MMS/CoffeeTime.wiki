@@ -60,6 +60,25 @@
       }
     }
   }
+# Push-Notifications setzen
+* Pfad: `PUT /room/{id}/push`
+* Payload: 
+  ```
+  {
+    "$id": "https://mms-coffeetime.herokuapp.com/room.schema.json",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "room detail",
+    "type": "object",
+    "required": [""],
+    "properties": {
+      "type": {
+        "enum": ["ifFree", "recommendations"]
+      },
+      "value": {
+        "type": "boolean"
+      }
+    }
+  }
 # Detailanzeige Raum
 * Pfad: `GET /room/{id}`
 * Payload:
@@ -92,6 +111,15 @@
             }
           }
         }
+      },
+      "averageWaitingTime": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "averageOccupancy": {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
       }
     }
   }
