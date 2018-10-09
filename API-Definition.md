@@ -38,9 +38,6 @@
             } 
           }
         },
-        "favorite": {
-          "type": "boolean"
-        },
         "forecast": {
           "type": "array",
           "items: {
