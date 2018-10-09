@@ -2,6 +2,7 @@
 * die API läuft unter `/api`
 # Räume auflisten
 * Pfad: `GET /rooms`
+* Header PUSH_SUBSCRIPTION_AUTH aktiviert Property push, Standard sind Switches disabled
 * Payload:
   ```
   {
@@ -11,7 +12,7 @@
     "type": "array",
     "items": {
       "type": "object",
-      "required": ["id", "name", "status", "push", "forecast"],
+      "required": ["id", "name", "status", "forecast"],
       "properties": {
         "id": {
           "type": "string"
