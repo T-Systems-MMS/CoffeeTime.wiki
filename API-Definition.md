@@ -23,7 +23,7 @@
           "type": "string"
         },
         "type": {
-          "type": "string"
+          "enum": ["kitchen", "area"],
         },
         "push: {
           "type": "object",
