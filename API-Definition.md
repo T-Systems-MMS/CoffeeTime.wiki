@@ -3,7 +3,7 @@
 # Räume auflisten
 * Pfad: `GET /rooms`
 * Header PUSH_SUBSCRIPTION_AUTH aktiviert Property push, Standard sind Switches disabled
-* Payload:
+* Response:
   ```
   {
     "$id": "https://mms-coffeetime.herokuapp.com/rooms.schema.json",
@@ -80,7 +80,7 @@
   }
 # Detailanzeige Raum
 * Pfad: `GET /room/{id}`
-* Payload:
+* Response:
   ```
   {
     "$id": "https://mms-coffeetime.herokuapp.com/room.schema.json",
