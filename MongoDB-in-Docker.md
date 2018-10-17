@@ -17,7 +17,7 @@ docker-machine start
 ```
 Wenn in der verwendeten Shell bereits Proxy-Konfigurationen definiert sind (Umgebungsvariablen HTTP_PROXY, HTTPS_PROXY, NO_PROXY, ...) wird der lokale Docker-Client bei jedem Kommando versuchen, die Kommunikation mit dem Docker-Daemon über den Proxy laufen zu lassen. Das kann man verhindern, indem man beim Setzen der Umgebungsvariablen für die Kommunikation des Clients mit dem Daemon (Docker-Machine) die IP der VM ausliest und der NO_PROXY-Variablen hinzufügt. Als Einzeiler sieht z.B. das so aus:
 ```
-eval "$( docker-machine env --no-proxy my-machine | sed 's/no_proxy/NO_PROXY/g' )"
+eval "$( docker-machine env --no-proxy default | sed 's/no_proxy/NO_PROXY/g' )"
 ```
 Nun noch fix die MongoDB hochgezogen:
 ```
